@@ -1,0 +1,19 @@
+{
+  "name": "sipilen.cc — генератор надписей для Minecraft",
+  "short_name": "sipilen.cc",
+  "description": "Схемы надписей из блоков, полублоков и ступеней Minecraft",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111510",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "640x640",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

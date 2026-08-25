@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta
+      name="description"
+      content="Бесплатный генератор букв и надписей для Minecraft. Создавайте большой текст из блоков, ступеней и полублоков, настраивайте размеры и скачивайте схему."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://sipilen.cc/" />
+    <link rel="alternate" hreflang="ru" href="https://sipilen.cc/" />
+    <link rel="icon" href="./logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="sipilen.cc" />
+    <meta property="og:url" content="https://sipilen.cc/" />
+    <meta property="og:title" content="Генератор букв и надписей для Minecraft — sipilen.cc" />
+    <meta property="og:description" content="Создавайте схемы текста из блоков, ступеней и полублоков. Настройте размеры букв и скачайте результат." />
+    <meta property="og:image" content="https://sipilen.cc/og.png" />
+    <meta property="og:image:width" content="1731" />
+    <meta property="og:image:height" content="909" />
+    <meta property="og:image:alt" content="sipilen.cc — генератор надписей для Minecraft" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Генератор букв и надписей для Minecraft — sipilen.cc" />
+    <meta name="twitter:description" content="Блоки, ступени и полублоки в одной настраиваемой схеме." />
+    <meta name="twitter:image" content="https://sipilen.cc/og.png" />
+    <title>Генератор букв и надписей для Minecraft из блоков — sipilen.cc</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sipilen.cc/#website",
+            "name": "sipilen.cc",
+            "url": "https://sipilen.cc/",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://sipilen.cc/#organization",
+            "name": "sipilen.cc",
+            "url": "https://sipilen.cc/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://sipilen.cc/logo.png",
+              "width": 640,
+              "height": 640
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="https://sipilen.cc/" aria-label="sipilen.cc — на главную">
+        <img class="brand-logo" src="./logo.png" width="34" height="34" alt="" />
+        <span>sipilen.cc</span>
+      </a>
+      <button class="reset-button" id="resetButton" type="button">Сбросить</button>
+    </header>
+
+    <main class="workspace">
+      <aside class="controls-panel" aria-labelledby="generator-title">
+        <div class="controls-title">
+          <h1 id="generator-title">Генератор букв и надписей для Minecraft</h1>
+          <p>Создайте схему текста из блоков, ступеней и полублоков. Настройте размеры букв и скачайте готовое изображение PNG.</p>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="textInput">Текст</label>
+            <output id="charCount" for="textInput">0 / 160</output>
+          </div>
+          <textarea
+            id="textInput"
+            rows="4"
+            maxlength="160"
+            spellcheck="false"
+            placeholder="Введите текст"
+          >ПРИВЕТ</textarea>
+          <p class="warning-message" id="unsupportedWarning" role="status" hidden></p>
+        </div>
+
+        <fieldset class="settings-group">
+          <legend>Шрифт и размер буквы</legend>
+          <label class="select-field" for="fontStyleInput">
+            <span>Начертание</span>
+            <select id="fontStyleInput">
+              <option value="classic">Классический</option>
+              <option value="bold">Жирный</option>
+              <option value="outline">Контурный</option>
+              <option value="italic">Наклонный</option>
+            </select>
+          </label>
+          <div class="number-grid">
+            <label for="glyphWidthInput">
+              <span>Ширина</span>
+              <span class="number-input"><input id="glyphWidthInput" type="number" min="3" max="24" value="7" /><small>бл.</small></span>
+            </label>
+            <label for="glyphHeightInput">
+              <span>Высота</span>
+              <span class="number-input"><input id="glyphHeightInput" type="number" min="5" max="32" value="10" /><small>бл.</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>Интервалы</legend>
+          <div class="number-grid">
+            <label for="letterSpacingInput">
+              <span>Буквы</span>
+              <span class="number-input"><input id="letterSpacingInput" type="number" min="0" max="12" value="1" /><small>бл.</small></span>
+            </label>
+            <label for="lineSpacingInput">
+              <span>Строки</span>
+              <span class="number-input"><input id="lineSpacingInput" type="number" min="0" max="12" value="2" /><small>бл.</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>Элементы</legend>
+          <div class="element-modes">
+            <label>
+              <input type="radio" name="detailMode" value="blocks" />
+              <span><b aria-hidden="true">█</b> Только блоки</span>
+            </label>
+            <label>
+              <input type="radio" name="detailMode" value="slabs" />
+              <span><b aria-hidden="true">▄</b> Блоки + полублоки</span>
+            </label>
+            <label>
+              <input type="radio" name="detailMode" value="stairs" />
+              <span><b aria-hidden="true">▟</b> Блоки + ступени</span>
+            </label>
+            <label>
+              <input type="radio" name="detailMode" value="all" checked />
+              <span><b aria-hidden="true">▟▄</b> Ступени + полублоки</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="toggle-grid">
+          <label class="toggle-row" for="mirrorInput">
+            <span>Отразить</span>
+            <input id="mirrorInput" type="checkbox" role="switch" />
+          </label>
+          <label class="toggle-row" for="gridInput">
+            <span>Сетка</span>
+            <input id="gridInput" type="checkbox" role="switch" checked />
+          </label>
+        </div>
+
+        <details class="seo-details">
+          <summary>О генераторе</summary>
+          <div>
+            <h2>Генератор букв Майнкрафт</h2>
+            <p>Бесплатный генератор текста Minecraft превращает русские и английские слова в схему из блоков, ступеней и полублоков.</p>
+            <p>Создавайте большие пиксельные буквы, шрифт из блоков и готовую схему надписи для стены, вывески или постройки в Minecraft.</p>
+          </div>
+        </details>
+      </aside>
+
+      <section class="preview-panel" aria-labelledby="preview-title">
+        <div class="preview-toolbar">
+          <div>
+            <h2 id="preview-title">Схема</h2>
+            <span id="sizeInline">0 × 0 блоков</span>
+          </div>
+          <div class="toolbar-actions">
+            <div class="zoom-tools" aria-label="Масштаб превью">
+              <button type="button" id="zoomOutButton" aria-label="Уменьшить">−</button>
+              <button type="button" id="fitButton">Вписать</button>
+              <button type="button" id="zoomInButton" aria-label="Увеличить">+</button>
+            </div>
+            <button class="primary-button" id="downloadPngButton" type="button">Скачать PNG</button>
+          </div>
+        </div>
+
+        <div class="canvas-shell" id="canvasShell">
+          <div class="canvas-stage" id="canvasStage">
+            <canvas
+              id="previewCanvas"
+              width="900"
+              height="480"
+              role="img"
+              aria-label="Схема надписи"
+            >Ваш браузер не поддерживает предпросмотр схемы.</canvas>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong>Введите текст</strong>
+          </div>
+        </div>
+
+        <div class="summary-bar" aria-label="Количество элементов">
+          <div><span class="shape-icon block-icon" aria-hidden="true"></span><small>Блоки</small><strong id="blocksStat">0</strong></div>
+          <div><span class="shape-icon slab-icon" aria-hidden="true"></span><small>Полублоки</small><strong id="slabsStat">0</strong></div>
+          <div><span class="shape-icon stair-icon" aria-hidden="true"></span><small>Ступени</small><strong id="stairsStat">0</strong></div>
+          <div class="total-stat"><small>Всего</small><strong id="totalStat">0</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./glyphs.js"></script>
+    <script src="./core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
